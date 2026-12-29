@@ -86,11 +86,13 @@ def plot_quality_comparison(payload: dict[str, Any], out_path: Path) -> None:
         ("breast_cancer", "Breast Cancer\n(Accuracy)"),
         ("wine", "Wine\n(Accuracy)"),
         ("digits", "Digits\n(Accuracy)"),
+        ("synth_cls_highdim", "Synth High-Dim\nN=10k, D=50"),
     ]
     auc_datasets = [
         ("breast_cancer", "Breast Cancer\n(ROC-AUC)"),
         ("wine", "Wine\n(Macro ROC-AUC)"),
         ("digits", "Digits\n(Macro ROC-AUC)"),
+        ("synth_cls_highdim", "Synth High-Dim\nN=10k, D=50"),
     ]
     reg_datasets = [
         ("diabetes", "Diabetes\n(R²)"),
@@ -362,6 +364,118 @@ def plot_speed_vs_accuracy(payload: dict[str, Any], out_path: Path) -> None:
     plt.close(fig)
 
 
+def plot_training_time(payload: dict[str, Any], out_path: Path) -> None:
+    """Grouped horizontal bar chart of exact wall-clock training time (log scale) across datasets."""
+    all_records = payload["results"]
+    target_models = [
+        "graft-gbdt (hist)",
+        "graft-gbdt (lossguide)",
+        "XGBoost (hist)",
+        "LightGBM",
+        "scikit-learn HGB",
+    ]
+    present = {r["model"] for r in all_records}
+    models = [m for m in target_models if m in present]
+
+    # Show all 6 core datasets + largest scaling point (N=40k) for a clean 7-dataset view
+    dataset_order = [
+        ("breast_cancer", "Breast Cancer\n(N=569, D=30)"),
+        ("wine", "Wine\n(N=178, D=13)"),
+        ("digits", "Digits 10-cls\n(N=1,797, D=64)"),
+        ("diabetes", "Diabetes\n(N=442, D=10)"),
+        ("synthetic_reg_missing", "Synth Reg 15% NaN\n(N=3,000, D=20)"),
+        ("synth_cls_highdim", "Synth High-Dim\n(N=10,000, D=50)"),
+        ("synth_cls_n40000", "Synth Cls Large\n(N=40,000, D=30)"),
+    ]
+    present_ds = {r["dataset"] for r in all_records}
+    datasets = [(k, lbl) for k, lbl in dataset_order if k in present_ds]
+    if not datasets:
+        return
+
+    lookup: dict[tuple[str, str], dict[str, Any]] = {
+        (r["dataset"], r["model"]): r for r in all_records
+    }
+
+    fig, ax = plt.subplots(figsize=(11.8, 7.6), dpi=160)
+    y_base = np.arange(len(datasets))
+    bar_h = 0.80 / max(len(models), 1)
+
+    for i, model in enumerate(models):
+        # Place graft-gbdt at the top of each group visually
+        offset = ((len(models) - 1) / 2.0 - i) * bar_h
+        vals = []
+        for ds_key, _ in datasets:
+            rec = lookup.get((ds_key, model))
+            vals.append(np.nan if rec is None else float(rec["fit_time_s"]))
+
+        style = _style_for(model)
+        bars = ax.barh(
+            y_base + offset,
+            vals,
+            height=bar_h * 0.90,
+            color=style["color"],
+            label=model,
+            edgecolor="#FFFFFF",
+            linewidth=0.5,
+            zorder=3,
+        )
+        for b, v in zip(bars, vals):
+            if np.isnan(v) or v <= 0:
+                continue
+            label_txt = f"{v:.3f}s" if v < 1.0 else f"{v:.2f}s"
+            ax.text(
+                v * 1.08,
+                b.get_y() + b.get_height() / 2.0,
+                label_txt,
+                va="center",
+                ha="left",
+                fontsize=7.3,
+                color="#1E293B",
+                fontweight="bold" if model.startswith("graft-gbdt") else "normal",
+            )
+
+    ax.set_xscale("log")
+    all_vals = [float(r["fit_time_s"]) for r in all_records if r["model"] in models and r["fit_time_s"] > 0]
+    xmin = max(min(all_vals) * 0.5, 0.01)
+    xmax = max(all_vals) * 2.6
+    ax.set_xlim(xmin, xmax)
+    ax.set_yticks(y_base)
+    ax.set_yticklabels([lbl for _, lbl in datasets], fontsize=9.2)
+    ax.invert_yaxis()
+    ax.set_xlabel("Training Time (seconds, log scale — ← faster is better)", labelpad=8)
+    ax.set_title(
+        "Training Time Comparison Across 7 Datasets (Wall-Clock, Single-Threaded)",
+        fontsize=13.5,
+        pad=14,
+        color="#0F172A",
+    )
+    ax.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.10),
+        ncol=min(len(models), 5),
+        fontsize=9.0,
+    )
+    ax.set_axisbelow(True)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+
+    meta = payload.get("metadata", {})
+    n_est = meta.get("hyperparameters", {}).get("n_estimators", "?")
+    cpu = meta.get("system", {}).get("cpu_model", "unknown CPU")
+    fig.text(
+        0.5,
+        0.012,
+        f"n_estimators={n_est}, max_depth=6, learning_rate=0.1, n_jobs=1, seed=42 | Median of 3 runs for fits <0.5s | CPU: {cpu}",
+        ha="center",
+        fontsize=8.1,
+        color="#64748B",
+    )
+    fig.tight_layout(rect=[0, 0.045, 1, 1])
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=160)
+    plt.close(fig)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Plot graft-gbdt benchmark results.")
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT, help="Path to benchmark_results.json.")
@@ -379,6 +493,7 @@ def main(argv: list[str] | None = None) -> int:
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
     outputs = [
+        ("training_time.png", plot_training_time),
         ("quality_comparison.png", plot_quality_comparison),
         ("scaling_benchmark.png", plot_scaling_benchmark),
         ("speed_vs_accuracy.png", plot_speed_vs_accuracy),

@@ -1,53 +1,57 @@
-dataset,dataset_label,task,n_samples,n_train,n_test,n_features,is_scaling,has_missing,model,accuracy,roc_auc,log_loss,rmse,r2,fit_time_s,predict_time_ms_per_1k,peak_memory_mb
-breast_cancer,Breast Cancer,binary,569,455,114,30,False,False,graft-gbdt (hist),0.95614,0.99471,0.09458,,,1.69125,60.7143,1.7097
-breast_cancer,Breast Cancer,binary,569,455,114,30,False,False,graft-gbdt (lossguide),0.95614,0.99471,0.09458,,,1.722,62.4575,1.7107
-breast_cancer,Breast Cancer,binary,569,455,114,30,False,False,graft-gbdt (exact),0.94737,0.98942,0.1288,,,1.97334,72.0345,0.451
-breast_cancer,Breast Cancer,binary,569,455,114,30,False,False,XGBoost (hist),0.94737,0.99372,0.09871,,,0.15369,8.4012,0.021
-breast_cancer,Breast Cancer,binary,569,455,114,30,False,False,LightGBM,0.94737,0.99173,0.1128,,,0.07189,20.9218,1.3223
-breast_cancer,Breast Cancer,binary,569,455,114,30,False,False,scikit-learn HGB,0.94737,0.99306,0.11367,,,0.21535,22.0484,1.4723
-wine,Wine,multiclass,178,142,36,13,False,False,graft-gbdt (hist),1.0,1.0,0.055,,,0.44338,117.5566,0.4852
-wine,Wine,multiclass,178,142,36,13,False,False,graft-gbdt (lossguide),1.0,1.0,0.055,,,0.52577,121.2577,0.4845
-wine,Wine,multiclass,178,142,36,13,False,False,graft-gbdt (exact),1.0,1.0,0.05505,,,0.46981,116.6387,0.4158
-wine,Wine,multiclass,178,142,36,13,False,False,XGBoost (hist),0.97222,1.0,0.05598,,,0.05064,21.8546,0.0211
-wine,Wine,multiclass,178,142,36,13,False,False,LightGBM,1.0,1.0,0.02672,,,0.04407,53.7766,1.4418
-wine,Wine,multiclass,178,142,36,13,False,False,scikit-learn HGB,0.97222,1.0,0.03849,,,0.18074,134.7407,0.6225
-digits,Digits,multiclass,1797,1437,360,64,False,False,graft-gbdt (hist),0.95556,0.99776,0.15636,,,21.39303,211.5856,0.0808
-digits,Digits,multiclass,1797,1437,360,64,False,False,graft-gbdt (lossguide),0.95556,0.99776,0.15636,,,19.56282,202.4765,0.0808
-digits,Digits,multiclass,1797,1437,360,64,False,False,graft-gbdt (exact),0.95833,0.99812,0.15207,,,33.53914,195.497,0.0808
-digits,Digits,multiclass,1797,1437,360,64,False,False,XGBoost (hist),0.95278,0.9975,0.16308,,,0.56704,13.3943,0.0148
-digits,Digits,multiclass,1797,1437,360,64,False,False,LightGBM,0.96111,0.99787,0.15278,,,0.58493,77.0298,0.0255
-digits,Digits,multiclass,1797,1437,360,64,False,False,scikit-learn HGB,0.94444,0.9977,0.16575,,,2.75055,92.9807,0.0428
-diabetes,Diabetes,regression,442,353,89,10,False,False,graft-gbdt (hist),,,,58.03282,0.36434,1.72581,317.2601,1.3679
-diabetes,Diabetes,regression,442,353,89,10,False,False,graft-gbdt (lossguide),,,,57.03782,0.38595,1.72997,263.0716,1.3142
-diabetes,Diabetes,regression,442,353,89,10,False,False,graft-gbdt (exact),,,,57.84069,0.36854,1.79018,247.4856,1.0675
-diabetes,Diabetes,regression,442,353,89,10,False,False,XGBoost (hist),,,,57.85091,0.36832,0.09546,9.8759,0.0207
-diabetes,Diabetes,regression,442,353,89,10,False,False,LightGBM,,,,56.108,0.40581,0.04615,20.7505,1.4444
-diabetes,Diabetes,regression,442,353,89,10,False,False,scikit-learn HGB,,,,57.04011,0.3859,0.15154,25.8153,0.959
-synthetic_reg_missing,Synthetic Reg (15% NaN),regression,3000,2400,600,20,False,True,graft-gbdt (hist),,,,102.5098,0.77032,9.58816,122.5374,0.0122
-synthetic_reg_missing,Synthetic Reg (15% NaN),regression,3000,2400,600,20,False,True,graft-gbdt (lossguide),,,,102.30914,0.77122,10.1218,59.6247,0.0123
-synthetic_reg_missing,Synthetic Reg (15% NaN),regression,3000,2400,600,20,False,True,graft-gbdt (exact),,,,101.62738,0.77426,14.21634,59.3327,0.0123
-synthetic_reg_missing,Synthetic Reg (15% NaN),regression,3000,2400,600,20,False,True,XGBoost (hist),,,,103.93307,0.7639,0.73925,5.2102,0.0058
-synthetic_reg_missing,Synthetic Reg (15% NaN),regression,3000,2400,600,20,False,True,LightGBM,,,,101.28287,0.77578,0.35761,12.1198,0.0105
-synthetic_reg_missing,Synthetic Reg (15% NaN),regression,3000,2400,600,20,False,True,scikit-learn HGB,,,,102.53919,0.77019,0.50666,10.7869,0.0157
-synth_cls_n1000,"Synth Cls (N=1,000)",binary,1000,800,200,30,True,False,graft-gbdt (hist),0.915,0.978,0.19039,,,5.08575,129.2134,3.2713
-synth_cls_n1000,"Synth Cls (N=1,000)",binary,1000,800,200,30,True,False,graft-gbdt (lossguide),0.94,0.9803,0.18093,,,4.94506,111.7196,3.5297
-synth_cls_n1000,"Synth Cls (N=1,000)",binary,1000,800,200,30,True,False,graft-gbdt (exact),0.92,0.9776,0.19114,,,5.80286,117.0571,1.089
-synth_cls_n1000,"Synth Cls (N=1,000)",binary,1000,800,200,30,True,False,XGBoost (hist),0.93,0.9761,0.19874,,,0.4089,5.6385,0.0207
-synth_cls_n1000,"Synth Cls (N=1,000)",binary,1000,800,200,30,True,False,LightGBM,0.935,0.9795,0.18825,,,0.28116,17.947,1.6882
-synth_cls_n1000,"Synth Cls (N=1,000)",binary,1000,800,200,30,True,False,scikit-learn HGB,0.915,0.9797,0.18061,,,0.75513,34.153,3.153
-synth_cls_n5000,"Synth Cls (N=5,000)",binary,5000,4000,1000,30,True,False,graft-gbdt (hist),0.956,0.9871,0.13945,,,9.71767,43.3266,0.0121
-synth_cls_n5000,"Synth Cls (N=5,000)",binary,5000,4000,1000,30,True,False,graft-gbdt (lossguide),0.955,0.98586,0.14222,,,8.0031,42.6482,0.012
-synth_cls_n5000,"Synth Cls (N=5,000)",binary,5000,4000,1000,30,True,False,graft-gbdt (exact),0.953,0.98658,0.14205,,,18.29731,42.9154,0.012
-synth_cls_n5000,"Synth Cls (N=5,000)",binary,5000,4000,1000,30,True,False,XGBoost (hist),0.958,0.98711,0.13361,,,0.78181,2.5621,0.0079
-synth_cls_n5000,"Synth Cls (N=5,000)",binary,5000,4000,1000,30,True,False,LightGBM,0.956,0.98693,0.13472,,,0.41935,10.7174,0.0133
-synth_cls_n5000,"Synth Cls (N=5,000)",binary,5000,4000,1000,30,True,False,scikit-learn HGB,0.962,0.98684,0.13425,,,0.56507,8.694,0.0157
-synth_cls_n15000,"Synth Cls (N=15,000)",binary,15000,12000,3000,30,True,False,graft-gbdt (hist),0.949,0.9865,0.14918,,,12.52948,22.7225,0.012
-synth_cls_n15000,"Synth Cls (N=15,000)",binary,15000,12000,3000,30,True,False,graft-gbdt (lossguide),0.95167,0.98774,0.13946,,,10.18584,24.0254,0.012
-synth_cls_n15000,"Synth Cls (N=15,000)",binary,15000,12000,3000,30,True,False,XGBoost (hist),0.95133,0.98815,0.13603,,,1.14181,1.9179,0.0079
-synth_cls_n15000,"Synth Cls (N=15,000)",binary,15000,12000,3000,30,True,False,LightGBM,0.95333,0.98834,0.13703,,,0.66209,8.7959,0.0133
-synth_cls_n15000,"Synth Cls (N=15,000)",binary,15000,12000,3000,30,True,False,scikit-learn HGB,0.95133,0.98812,0.13785,,,0.78571,7.205,0.0157
-synth_cls_n40000,"Synth Cls (N=40,000)",binary,40000,32000,8000,30,True,False,graft-gbdt (hist),0.97525,0.99403,0.09789,,,16.20395,15.7556,0.0121
-synth_cls_n40000,"Synth Cls (N=40,000)",binary,40000,32000,8000,30,True,False,graft-gbdt (lossguide),0.97713,0.99484,0.08516,,,13.46412,17.6021,0.0121
-synth_cls_n40000,"Synth Cls (N=40,000)",binary,40000,32000,8000,30,True,False,XGBoost (hist),0.97813,0.99481,0.08152,,,1.66726,1.7866,0.0079
-synth_cls_n40000,"Synth Cls (N=40,000)",binary,40000,32000,8000,30,True,False,LightGBM,0.977,0.99472,0.08547,,,1.23409,8.5842,0.0132
-synth_cls_n40000,"Synth Cls (N=40,000)",binary,40000,32000,8000,30,True,False,scikit-learn HGB,0.97737,0.99474,0.08587,,,1.31908,6.8344,0.0157
+dataset,dataset_label,task,n_samples,n_train,n_test,n_features,is_scaling,has_missing,model,fit_time_s,fit_time_std_s,n_repeats,accuracy,roc_auc,log_loss,rmse,r2,predict_time_ms_per_1k,peak_memory_mb
+breast_cancer,Breast Cancer,binary,569,455,114,30,False,False,graft-gbdt (hist),1.63182,0.0,1,0.95614,0.99471,0.09458,,,60.2683,1.7097
+breast_cancer,Breast Cancer,binary,569,455,114,30,False,False,graft-gbdt (lossguide),1.68267,0.0,1,0.95614,0.99471,0.09458,,,60.1397,1.7107
+breast_cancer,Breast Cancer,binary,569,455,114,30,False,False,graft-gbdt (exact),2.01199,0.0,1,0.94737,0.98942,0.1288,,,61.563,0.451
+breast_cancer,Breast Cancer,binary,569,455,114,30,False,False,XGBoost (hist),0.16357,0.00408,3,0.94737,0.99372,0.09871,,,8.3514,0.0209
+breast_cancer,Breast Cancer,binary,569,455,114,30,False,False,LightGBM,0.073,0.00371,3,0.94737,0.99173,0.1128,,,21.9581,1.3211
+breast_cancer,Breast Cancer,binary,569,455,114,30,False,False,scikit-learn HGB,0.22301,0.00961,3,0.94737,0.99306,0.11367,,,30.078,1.4707
+wine,Wine,multiclass,178,142,36,13,False,False,graft-gbdt (hist),0.43762,0.01889,3,1.0,1.0,0.055,,,118.2331,0.4852
+wine,Wine,multiclass,178,142,36,13,False,False,graft-gbdt (lossguide),0.44386,0.00799,3,1.0,1.0,0.055,,,115.2878,0.4845
+wine,Wine,multiclass,178,142,36,13,False,False,graft-gbdt (exact),0.48327,0.00438,3,1.0,1.0,0.05505,,,112.1058,0.4158
+wine,Wine,multiclass,178,142,36,13,False,False,XGBoost (hist),0.04733,0.00029,3,0.97222,1.0,0.05598,,,19.5144,0.0209
+wine,Wine,multiclass,178,142,36,13,False,False,LightGBM,0.04382,0.00033,3,1.0,1.0,0.02672,,,55.8668,1.4406
+wine,Wine,multiclass,178,142,36,13,False,False,scikit-learn HGB,0.17258,0.00026,3,0.97222,1.0,0.03849,,,129.0507,0.6213
+digits,Digits,multiclass,1797,1437,360,64,False,False,graft-gbdt (hist),18.84781,0.0,1,0.95556,0.99776,0.15636,,,203.9399,0.0808
+digits,Digits,multiclass,1797,1437,360,64,False,False,graft-gbdt (lossguide),19.78446,0.0,1,0.95556,0.99776,0.15636,,,194.4276,0.0808
+digits,Digits,multiclass,1797,1437,360,64,False,False,graft-gbdt (exact),35.7123,0.0,1,0.95833,0.99812,0.15207,,,210.8153,0.0808
+digits,Digits,multiclass,1797,1437,360,64,False,False,XGBoost (hist),0.56483,0.0,1,0.95278,0.9975,0.16308,,,13.2401,0.0148
+digits,Digits,multiclass,1797,1437,360,64,False,False,LightGBM,0.5871,0.0,1,0.96111,0.99787,0.15278,,,76.2104,0.0255
+digits,Digits,multiclass,1797,1437,360,64,False,False,scikit-learn HGB,2.78319,0.0,1,0.94444,0.9977,0.16575,,,90.8866,0.0428
+diabetes,Diabetes,regression,442,353,89,10,False,False,graft-gbdt (hist),1.63517,0.0,1,,,,58.03282,0.36434,246.5955,1.3679
+diabetes,Diabetes,regression,442,353,89,10,False,False,graft-gbdt (lossguide),1.76699,0.0,1,,,,57.03782,0.38595,243.5734,1.3142
+diabetes,Diabetes,regression,442,353,89,10,False,False,graft-gbdt (exact),1.9461,0.0,1,,,,57.84069,0.36854,256.569,1.0675
+diabetes,Diabetes,regression,442,353,89,10,False,False,XGBoost (hist),0.09208,0.00064,3,,,,57.85091,0.36832,9.2544,0.0216
+diabetes,Diabetes,regression,442,353,89,10,False,False,LightGBM,0.04587,0.00038,3,,,,56.108,0.40581,20.6881,1.4421
+diabetes,Diabetes,regression,442,353,89,10,False,False,scikit-learn HGB,0.14767,0.00092,3,,,,57.04011,0.3859,29.6654,0.9537
+synthetic_reg_missing,Synthetic Reg (15% NaN),regression,3000,2400,600,20,False,True,graft-gbdt (hist),9.42875,0.0,1,,,,102.5098,0.77032,60.0378,0.0122
+synthetic_reg_missing,Synthetic Reg (15% NaN),regression,3000,2400,600,20,False,True,graft-gbdt (lossguide),8.34549,0.0,1,,,,102.30914,0.77122,58.0304,0.0123
+synthetic_reg_missing,Synthetic Reg (15% NaN),regression,3000,2400,600,20,False,True,graft-gbdt (exact),16.39798,0.0,1,,,,101.62738,0.77426,81.0706,0.0123
+synthetic_reg_missing,Synthetic Reg (15% NaN),regression,3000,2400,600,20,False,True,XGBoost (hist),1.21092,0.0,1,,,,103.93307,0.7639,8.779,0.0058
+synthetic_reg_missing,Synthetic Reg (15% NaN),regression,3000,2400,600,20,False,True,LightGBM,0.56692,0.0,1,,,,101.28287,0.77578,24.9904,0.0105
+synthetic_reg_missing,Synthetic Reg (15% NaN),regression,3000,2400,600,20,False,True,scikit-learn HGB,0.75751,0.0,1,,,,102.53919,0.77019,11.1143,0.0157
+synth_cls_highdim,"Synth Cls High-Dim (N=10,000, D=50)",binary,10000,8000,2000,50,False,False,graft-gbdt (hist),25.3956,0.0,1,0.945,0.98863,0.16435,,,31.0964,0.0121
+synth_cls_highdim,"Synth Cls High-Dim (N=10,000, D=50)",binary,10000,8000,2000,50,False,False,graft-gbdt (lossguide),16.6554,0.0,1,0.946,0.98925,0.15613,,,29.1858,0.0121
+synth_cls_highdim,"Synth Cls High-Dim (N=10,000, D=50)",binary,10000,8000,2000,50,False,False,XGBoost (hist),1.79864,0.0,1,0.953,0.99021,0.14381,,,2.3084,0.0079
+synth_cls_highdim,"Synth Cls High-Dim (N=10,000, D=50)",binary,10000,8000,2000,50,False,False,LightGBM,0.90755,0.0,1,0.9475,0.98909,0.15575,,,9.1383,0.0133
+synth_cls_highdim,"Synth Cls High-Dim (N=10,000, D=50)",binary,10000,8000,2000,50,False,False,scikit-learn HGB,1.06552,0.0,1,0.943,0.98825,0.15984,,,8.1202,0.0158
+synth_cls_n1000,"Synth Cls (N=1,000)",binary,1000,800,200,30,True,False,graft-gbdt (hist),5.04991,0.0,1,0.915,0.978,0.19039,,,112.77,3.2713
+synth_cls_n1000,"Synth Cls (N=1,000)",binary,1000,800,200,30,True,False,graft-gbdt (lossguide),5.22898,0.0,1,0.94,0.9803,0.18093,,,113.3083,3.5297
+synth_cls_n1000,"Synth Cls (N=1,000)",binary,1000,800,200,30,True,False,graft-gbdt (exact),5.84745,0.0,1,0.92,0.9776,0.19114,,,111.6437,1.089
+synth_cls_n1000,"Synth Cls (N=1,000)",binary,1000,800,200,30,True,False,XGBoost (hist),0.52798,0.0,1,0.93,0.9761,0.19874,,,5.4088,0.0205
+synth_cls_n1000,"Synth Cls (N=1,000)",binary,1000,800,200,30,True,False,LightGBM,0.28234,0.00188,3,0.935,0.9795,0.18825,,,17.0676,1.688
+synth_cls_n1000,"Synth Cls (N=1,000)",binary,1000,800,200,30,True,False,scikit-learn HGB,0.53463,0.0,1,0.915,0.9797,0.18061,,,23.9092,3.1441
+synth_cls_n5000,"Synth Cls (N=5,000)",binary,5000,4000,1000,30,True,False,graft-gbdt (hist),9.03256,0.0,1,0.956,0.9871,0.13945,,,49.9363,0.0121
+synth_cls_n5000,"Synth Cls (N=5,000)",binary,5000,4000,1000,30,True,False,graft-gbdt (lossguide),8.53841,0.0,1,0.955,0.98586,0.14222,,,132.997,0.012
+synth_cls_n5000,"Synth Cls (N=5,000)",binary,5000,4000,1000,30,True,False,XGBoost (hist),0.95397,0.0,1,0.958,0.98711,0.13361,,,2.5408,0.0079
+synth_cls_n5000,"Synth Cls (N=5,000)",binary,5000,4000,1000,30,True,False,LightGBM,0.43498,0.00871,3,0.956,0.98693,0.13472,,,10.2216,0.0133
+synth_cls_n5000,"Synth Cls (N=5,000)",binary,5000,4000,1000,30,True,False,scikit-learn HGB,0.57433,0.0,1,0.962,0.98684,0.13425,,,8.3825,0.0157
+synth_cls_n15000,"Synth Cls (N=15,000)",binary,15000,12000,3000,30,True,False,graft-gbdt (hist),12.45196,0.0,1,0.949,0.9865,0.14918,,,22.8022,0.012
+synth_cls_n15000,"Synth Cls (N=15,000)",binary,15000,12000,3000,30,True,False,graft-gbdt (lossguide),10.32842,0.0,1,0.95167,0.98774,0.13946,,,23.756,0.012
+synth_cls_n15000,"Synth Cls (N=15,000)",binary,15000,12000,3000,30,True,False,XGBoost (hist),1.19551,0.0,1,0.95133,0.98815,0.13603,,,1.9698,0.0079
+synth_cls_n15000,"Synth Cls (N=15,000)",binary,15000,12000,3000,30,True,False,LightGBM,0.69118,0.0,1,0.95333,0.98834,0.13703,,,8.6299,0.0133
+synth_cls_n15000,"Synth Cls (N=15,000)",binary,15000,12000,3000,30,True,False,scikit-learn HGB,0.83622,0.0,1,0.95133,0.98812,0.13785,,,7.1334,0.0157
+synth_cls_n40000,"Synth Cls (N=40,000)",binary,40000,32000,8000,30,True,False,graft-gbdt (hist),16.00337,0.0,1,0.97525,0.99403,0.09789,,,15.7716,0.0121
+synth_cls_n40000,"Synth Cls (N=40,000)",binary,40000,32000,8000,30,True,False,graft-gbdt (lossguide),13.45186,0.0,1,0.97713,0.99484,0.08516,,,16.7116,0.0121
+synth_cls_n40000,"Synth Cls (N=40,000)",binary,40000,32000,8000,30,True,False,XGBoost (hist),1.7571,0.0,1,0.97813,0.99481,0.08152,,,1.8881,0.0079
+synth_cls_n40000,"Synth Cls (N=40,000)",binary,40000,32000,8000,30,True,False,LightGBM,1.25173,0.0,1,0.977,0.99472,0.08547,,,8.6207,0.0132
+synth_cls_n40000,"Synth Cls (N=40,000)",binary,40000,32000,8000,30,True,False,scikit-learn HGB,1.3014,0.0,1,0.97737,0.99474,0.08587,,,6.9331,0.0157

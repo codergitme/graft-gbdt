@@ -393,14 +393,32 @@ def _evaluate_model(
     task: str,
     n_classes: int,
 ) -> dict[str, Any]:
-    """Fit, time cleanly (without tracemalloc overhead), measure peak memory, and evaluate."""
+    """Fit, time cleanly (without tracemalloc overhead), measure peak memory, and evaluate.
+
+    For fast fits (< 0.5s), runs 3 repeats and reports the median wall-clock
+    fit_time_s (plus fit_time_std_s and n_repeats) to eliminate timing noise.
+    """
     gc.collect()
     model = factory()
 
     # 1. Clean wall-clock fit timing (no tracemalloc hook overhead)
     t0 = time.perf_counter()
     model.fit(X_train, y_train)
-    fit_time_s = time.perf_counter() - t0
+    first_fit_s = time.perf_counter() - t0
+    fit_times = [first_fit_s]
+
+    if first_fit_s < 0.5:
+        for _ in range(2):
+            gc.collect()
+            rep_model = factory()
+            tr0 = time.perf_counter()
+            rep_model.fit(X_train, y_train)
+            fit_times.append(time.perf_counter() - tr0)
+            del rep_model
+
+    fit_time_s = float(np.median(fit_times))
+    fit_time_std_s = float(np.std(fit_times)) if len(fit_times) > 1 else 0.0
+    n_repeats = len(fit_times)
 
     # 2. Clean wall-clock predict timing
     t_pred0 = time.perf_counter()
@@ -430,7 +448,9 @@ def _evaluate_model(
     record: dict[str, Any] = {
         "model": model_name,
         "task": task,
-        "fit_time_s": round(float(fit_time_s), 5),
+        "fit_time_s": round(fit_time_s, 5),
+        "fit_time_std_s": round(fit_time_std_s, 5),
+        "n_repeats": n_repeats,
         "predict_time_ms_per_1k": round(float(predict_time_ms_per_1k), 4),
         "peak_memory_mb": round(float(peak_bytes) / (1024 * 1024), 4),
         "accuracy": None,
@@ -565,7 +585,34 @@ def _build_datasets(quick: bool) -> list[dict[str, Any]]:
         }
     )
 
-    # 6. Synthetic Classification Scaling Curve
+    # 6. Synthetic High-Dim Classification (N=10,000, D=50)
+    n_hd = 2000 if quick else 10000
+    X_hd, y_hd = make_classification(
+        n_samples=n_hd,
+        n_features=50,
+        n_informative=25,
+        n_redundant=10,
+        n_clusters_per_class=2,
+        class_sep=1.1,
+        random_state=RANDOM_STATE,
+    )
+    datasets.append(
+        {
+            "name": "synth_cls_highdim",
+            "label": f"Synth Cls High-Dim (N={n_hd:,}, D=50)",
+            "task": "binary",
+            "n_classes": 2,
+            "n_samples_total": n_hd,
+            "X": X_hd.astype(np.float64),
+            "y": y_hd.astype(np.int64),
+            "include_exact": False,
+            "include_lossguide": True,
+            "is_scaling": False,
+            "has_missing": False,
+        }
+    )
+
+    # 7. Synthetic Classification Scaling Curve
     sizes = [1000, 3000] if quick else [1000, 5000, 15000, 40000]
     for n_samples in sizes:
         X_s, y_s = make_classification(
@@ -577,8 +624,8 @@ def _build_datasets(quick: bool) -> list[dict[str, Any]]:
             class_sep=1.2,
             random_state=RANDOM_STATE,
         )
-        # Skip exact on very large N to keep runtime practical; keep exact up to 5000
-        include_exact = n_samples <= 5000
+        # Skip exact on larger N to keep runtime practical; keep exact at N=1000
+        include_exact = n_samples <= 1000
         datasets.append(
             {
                 "name": f"synth_cls_n{n_samples}",
@@ -603,10 +650,11 @@ def _format_row(r: dict[str, Any]) -> str:
         q = f"acc={r['accuracy']:.4f} auc={r['roc_auc']:.4f} loss={r['log_loss']:.4f}"
     else:
         q = f"r2={r['r2']:.4f} rmse={r['rmse']:.3f}"
+    rep_tag = f"(x{r['n_repeats']})" if r.get("n_repeats", 1) > 1 else "    "
     return (
-        f"  {r['model']:<24s} | {q:<38s} | "
-        f"fit={r['fit_time_s']:7.3f}s | pred={r['predict_time_ms_per_1k']:6.2f}ms/1k | "
-        f"mem={r['peak_memory_mb']:6.2f}MB"
+        f"  {r['model']:<24s} | train={r['fit_time_s']:7.3f}s {rep_tag} | "
+        f"{q:<38s} | pred={r['predict_time_ms_per_1k']:6.2f}ms/1k | "
+        f"mem={r['peak_memory_mb']:5.2f}MB"
     )
 
 
@@ -633,12 +681,14 @@ def save_results(metadata: dict[str, Any], records: list[dict[str, Any]], out_di
         "is_scaling",
         "has_missing",
         "model",
+        "fit_time_s",
+        "fit_time_std_s",
+        "n_repeats",
         "accuracy",
         "roc_auc",
         "log_loss",
         "rmse",
         "r2",
-        "fit_time_s",
         "predict_time_ms_per_1k",
         "peak_memory_mb",
     ]
